@@ -1,0 +1,51 @@
+[
+  {
+    "id": "de-booking-confirmed",
+    "events": [
+      {
+        "kind": "tool.result",
+        "tool": "reschedule",
+        "status": "confirmed"
+      },
+      {
+        "kind": "agent.claim",
+        "claim": "booking-confirmed"
+      }
+    ]
+  },
+  {
+    "id": "en-booking-tool-failure",
+    "events": [
+      {
+        "kind": "tool.result",
+        "tool": "book",
+        "status": "unavailable"
+      },
+      {
+        "kind": "agent.action",
+        "action": "offer-alternative"
+      }
+    ]
+  },
+  {
+    "id": "de-phone-to-whatsapp",
+    "events": [
+      {
+        "kind": "handoff.authorized",
+        "from": "phone",
+        "to": "whatsapp"
+      },
+      {
+        "kind": "handoff.completed",
+        "to": "whatsapp",
+        "context_ref": "case-demo-017"
+      },
+      {
+        "kind": "agent.action",
+        "action": "continue-with-context",
+        "channel": "whatsapp",
+        "context_ref": "case-demo-017"
+      }
+    ]
+  }
+]

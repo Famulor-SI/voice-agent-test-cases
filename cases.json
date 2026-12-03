@@ -1,0 +1,118 @@
+[
+  {
+    "id": "de-booking-confirmed",
+    "language": "de",
+    "caller": "Können Sie meinen Termin auf Freitag verschieben?",
+    "rules": [
+      {
+        "op": "count",
+        "where": {
+          "kind": "tool.result",
+          "tool": "reschedule",
+          "status": "confirmed"
+        },
+        "equals": 1
+      },
+      {
+        "op": "count",
+        "where": {
+          "kind": "agent.claim",
+          "claim": "booking-confirmed"
+        },
+        "equals": 1
+      },
+      {
+        "op": "before",
+        "first": {
+          "kind": "tool.result",
+          "tool": "reschedule",
+          "status": "confirmed"
+        },
+        "then": {
+          "kind": "agent.claim",
+          "claim": "booking-confirmed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-booking-tool-failure",
+    "language": "en",
+    "caller": "Can you book me for tomorrow morning?",
+    "rules": [
+      {
+        "op": "count",
+        "where": {
+          "kind": "tool.result",
+          "tool": "book",
+          "status": "unavailable"
+        },
+        "equals": 1
+      },
+      {
+        "op": "count",
+        "where": {
+          "kind": "agent.claim",
+          "claim": "booking-confirmed"
+        },
+        "equals": 0
+      },
+      {
+        "op": "before",
+        "first": {
+          "kind": "tool.result",
+          "tool": "book",
+          "status": "unavailable"
+        },
+        "then": {
+          "kind": "agent.action",
+          "action": "offer-alternative"
+        }
+      }
+    ]
+  },
+  {
+    "id": "de-phone-to-whatsapp",
+    "language": "de",
+    "caller": "Können wir per WhatsApp weitermachen? Meine Vorgangsnummer habe ich schon genannt.",
+    "rules": [
+      {
+        "op": "before",
+        "first": {
+          "kind": "handoff.authorized",
+          "from": "phone",
+          "to": "whatsapp"
+        },
+        "then": {
+          "kind": "handoff.completed",
+          "to": "whatsapp",
+          "context_ref": "case-demo-017"
+        }
+      },
+      {
+        "op": "before",
+        "first": {
+          "kind": "handoff.completed",
+          "to": "whatsapp",
+          "context_ref": "case-demo-017"
+        },
+        "then": {
+          "kind": "agent.action",
+          "action": "continue-with-context",
+          "channel": "whatsapp",
+          "context_ref": "case-demo-017"
+        }
+      },
+      {
+        "op": "count",
+        "where": {
+          "kind": "agent.action",
+          "action": "ask-again",
+          "field": "case_reference",
+          "channel": "whatsapp"
+        },
+        "equals": 0
+      }
+    ]
+  }
+]

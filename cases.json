@@ -77,6 +77,14 @@
     "caller": "Können wir per WhatsApp weitermachen? Meine Vorgangsnummer habe ich schon genannt.",
     "rules": [
       {
+        "op": "count",
+        "where": {
+          "kind": "handoff.completed",
+          "to": "whatsapp"
+        },
+        "equals": 1
+      },
+      {
         "op": "before",
         "first": {
           "kind": "handoff.authorized",
